@@ -1,0 +1,49 @@
+{
+    "version": "1.0.2",
+    "description": "Khmer input method, with romanized Khmer",
+    "homepage": "https://12rithy.github.io/windows.html",
+    "license": "Freeware",
+    "notes": [
+        "Kdam is installed for the whole PC, with its two keyboards in your languages: switch to it with Windows key + Space.",
+        "scoop uninstall kdam doesn't delete what Kdam learned: use Clear learned words in its settings first to delete it."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/12rithy/kdam-windows/releases/download/v1.0.2/Kdam-1.0.2-x64.exe",
+            "hash": "4e9ec3086451aa8a44fa2d821496cfe6e0497c85da3837e75e493839576c0692"
+        }
+    },
+    "installer": {
+        "script": [
+            "$setup = Start-Process \"$dir\\$fname\" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -PassThru",
+            "$setup.WaitForExit()",
+            "Remove-Item \"$dir\\$fname\"",
+            "if ($setup.ExitCode -ne 0) { throw \"Kdam's setup didn't finish (exit code $($setup.ExitCode))\" }"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'uninstall') {",
+            "    $key = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{825F97AA-10C6-44F7-A226-135A151B600C}_is1'",
+            "    $uninstaller = (Get-ItemProperty $key -ErrorAction SilentlyContinue).UninstallString",
+            "    if ($uninstaller) {",
+            "        $uninstaller = $uninstaller.Trim('\"')",
+            "        $run = Start-Process $uninstaller -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -PassThru",
+            "        $run.WaitForExit()",
+            "        # It goes on from a copy of itself in the temp folder, which deletes it last: done when it's gone.",
+            "        for ($i = 0; $i -lt 120 -and ((Test-Path $key) -or (Test-Path $uninstaller)); $i++) { Start-Sleep -Milliseconds 500 }",
+            "    }",
+            "}"
+        ]
+    },
+    "checkver": {
+        "github": "https://github.com/12rithy/kdam-windows"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/12rithy/kdam-windows/releases/download/v$version/Kdam-$version-x64.exe"
+            }
+        }
+    }
+}
