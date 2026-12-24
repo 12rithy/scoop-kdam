@@ -1,5 +1,5 @@
 {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "Khmer input method, with romanized Khmer",
     "homepage": "https://12rithy.github.io/windows.html",
     "license": "Freeware",
@@ -9,8 +9,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/12rithy/kdam-windows/releases/download/v1.1.0/Kdam-1.1.0-x64.exe",
-            "hash": "c580398525337163b1cfdadaffcd40570e7966d709c327dbe2711a7f921be0d2"
+            "url": "https://github.com/12rithy/kdam-windows/releases/download/v1.2.0/Kdam-1.2.0-x64.exe",
+            "hash": "4c0e52ab7b3b6a79f6041c832d854c7043afe30af3380f735f90ae98561e2dbc"
         }
     },
     "installer": {
